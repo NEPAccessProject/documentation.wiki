@@ -26,9 +26,12 @@ Hence it was decided to rewrite the existing platform in a way that can be enhan
 ## Frontend Architecture
     **The installation instructions for the Backend can be found in the README.md file in the backend repository located at [https://github.com/NEPAccessProject/nepaBackend]
 ## Known bugs
-    ** Issue with pagination with filters.  Currently pagin
+* Issue with pagination with filters. Currently, pagination causes the filter(s) to be lost, the useEffect calls will need to be debugged to see why it's not firing correctly.
+* Responsive design
+
 ## Pending Features
-    ** The number one feature we wanted to add is the ability to preview PDFs associated with a process or a single document. The ability to preview should be limited to logged in users since the same is required for downloading the files.  Currently the frontend is wired for displaying PDFs associated with a process and allowing them to also preview other documents tied to the process. 
+    * The number one feature we wanted to add is the ability to preview PDFs associated with a process or a single document. The ability to preview should be limited to logged-in users since the same is required for downloading the files.  Currently, the frontend is wired for displaying PDFs associated with a process and allowing them to also preview other documents tied to the process.
+* Responsive breakpoints need to be worked over since a lot has changed after the creation of the layout structure.
     
     The frontend code for the feature is complete however one major change is still required on the Backend platform. Currently, we have endpoints that expose files but for downloads only by registered users.  However, for the preview, we will need some sort of proxy that takes the process ID and auth token and returns a link that can be shown via a temporary link, that cannot be reused.
     Take a look at https://stackoverflow.com/questions/35480463/spring-display-pdf-file-in-browser-instead-of-downloading
