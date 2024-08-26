@@ -216,9 +216,31 @@ Additional NEPA documents can be imported via the admin section.  Login as an ad
 ***IMPORTANT***
 Always create a backup of the production database before starting an import so it's possible to roll back a bad import.  Also, verify that upload works in a local / dev enviroment before uploading to the production database.
 
-### Importing MetaData
+## Importing MetaData and PDFs
+Instructions:
 
-### Importing PDFS
+One .tsv/.csv at a time supported.
+
+Header names must be exact.
+
+Expected date format: yyyy-MM-dd or MM-dd-yyyy
+
+"EIS Identifier" must represent a foldername that will be uploaded with files in it. The file system expects subfolders. The "Document" field must be exactly the same as the subfolder name.
+
+Example: If you are going to upload NSF/NSF_00001/Final/file.pdf, then the corresponding CSV line must say Final under the Document header, and NSF_00001 for the EIS Identifier. When uploading, use bulk file import and drag the entire NSF/ base folder in. Otherwise, there will be incorrect search results and wrong/unavailable files listed for download.
+
+The system detects matches by title, register date and document type. All non-blank, valid fields will overwrite existing fields. Existing metadata will be updated if it's a match except for the filename/folder values when there are files on disk.
+
+If you're sure you want to overwrite existing folder or filenames, then use the Force Update header and put Yes for that row.
+
+Valid, non-duplicate data will become new metadata records.
+
+Update by internal ID works exactly the same, except it matches only by ID, and it does not add new records.
+
+Required headers: Document, Federal Register Date, Title
+
+Optional headers: Agency, State, Link, Notes, Comments Filename, EPA Comment Letter Date, Cooperating Agency, Summary, County, Subtype, Status, EIS identifier, Filename, Process ID, Force Update
+
 
 ### Troubleshooting
 1, Imported metadata is visible but files are missing.
