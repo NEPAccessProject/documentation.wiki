@@ -64,7 +64,7 @@ pm2 list
 
 
 4: File downloads
-The test/ folder with all of the downloadables has to be served such that the backend knows where it is, and can hit it, to stream downloads to the user. The SecurityConstants.DB_ADDRESS value and perhaps others in any download route will need to point to whatever address/port this folder is hosted at. Alternatively, since things are now on the same VM, the Java code could be refactored to read directly from disk, and skip serving the file directory as a "server."
+The test/ folder with all of the downloadable files have to be served such that the backend knows where it is, and can hit it, to stream downloads to the user. The SecurityConstants.DB_ADDRESS value and perhaps others in any download route will need to point to whatever address/port this folder is hosted at. Alternatively, since things are now on the same VM, the Java code could be refactored to read directly from disk, and skip serving the file directory as a "server."
 
 
 ?: Admin
@@ -199,11 +199,11 @@ this should produce a .war file for serving, under build/libs/
 ## Frontend Architecture
    * The installation instructions for the Backend can be found in the README.md file in the backend repository located at [https://github.com/NEPAccessProject/nepaBackend]
 ## Known bugs
-    ** Issue with pagination with filters.  Currently paging has some odd behavior when multiple filters are used while paging.
-    1, Additional testing and Cypress tests are needed for working with multiple filters and edge cases like the user adding or removing filters while viewing a filtered and paginated result set.
-    2, Sometimes the map is missing the polygons for a result set, not sure why it's probably a timing or side effect issue.
+    *Issue with pagination with filters.  Currently paging has some odd behavior when multiple filters are used while paging.
+    *, Additional testing and Cypress tests are needed for working with multiple filters and edge cases like the user adding or removing filters while viewing a filtered and paginated result set.
+    *, Sometimes the map is missing the polygons for a result set, not sure why it's probably a timing or side effect issue.
 ## Pending Features
-    1, The number one feature we wanted to add is the ability to preview PDFs associated with a process or a single document. The ability to preview should be limited to logged in users since the same is required for downloading the files.  Currently, the frontend is wired for displaying PDFs associated with a process and allowing them to also preview other documents tied to the process. 
+    *, The number one feature we wanted to add is the ability to preview PDFs associated with a process or a single document. The ability to preview should be limited to logged in users since the same is required for downloading the files.  Currently, the frontend is wired for displaying PDFs associated with a process and allowing them to also preview other documents tied to the process. 
     
     The frontend code for the feature is complete however one major change is still required on the Backend platform. Currently we have endpoints that expose files but for downloads only by registered users.  However for the preview we will need some sort of proxy that takes the process id and auth token and returns a link that can be showed in preview.
     Take a look at https://stackoverflow.com/questions/35480463/spring-display-pdf-file-in-browser-instead-of-downloading 
@@ -227,7 +227,7 @@ Always create a backup of the production database before starting an import so i
 2, Metadata is not appearing in search results.
 
 ## Backend Architecture
-    **The installation instructions for the Backend can be found in the README.md file in the backend repository located at [https://github.com/NEPAccessProject/NepAccessFront-v2]
+    * The installation instructions for the Backend can be found in the README.md file in the backend repository located at [https://github.com/NEPAccessProject/NepAccessFront-v2]
 ## Frontend Architecture
     **The installation instructions for the Backend can be found in the README.md file in the backend repository located at [https://github.com/NEPAccessProject/nepaBackend]
 ## Known bugs
