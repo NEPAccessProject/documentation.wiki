@@ -14,7 +14,8 @@ After a careful review, it became clear that the existing frontend architecture 
 Hence it was decided to rewrite the existing platform in a way that can be enhanced in the future with additional features.  The goal of project was to replace the existing frontend with feature parity and then enhancing it with a Dashboard and other features we wanted to offer.  Unfortunately the project was put on hold due to a lack of funds and at the time of writing the V2 frontend was just entering Data
 
 ## Database
-    The database is a MySQL database called nepaccess, it stores metadata and the text from NEPA documents in plain text.  At this time the database most be hosted on the same server as it Spring Backend in order to allow Spring to call the DB internally using 127.0.0.1.
+    
+The database is a MySQL database called nepaccess, it stores metadata and the text from NEPA documents in plain text.  At this time the database most be hosted on the same server as it Spring Backend in order to allow Spring to call the DB internally using 127.0.0.1.
 
 ## Backend Architecture
 
@@ -129,7 +130,7 @@ JAVA --version
     -- META_TESTING_INDEX_DIRECTORY_PATH
     --TEST_SUGGEST_PATH = "./media/data/nepaccess/LuceneSuggest";
 
-I used the same values as production but suffixed with ../ so that the files are generated within a directory not inside the repo directory. For example the path used in production for the TESTING_INDEX_DIRECTORY_PATH variable "/media/data/nepaccess/DocumentText" becomes ".../media/data/nepaccess/"".  However it is up to your preference.  Regardless verify that the all folders have been created, since the codebase does not create them at this time.
+I used the same values as production but suffixed with ../ so that the files are generated within a directory not inside the repo directory. For example the path used in production for the TESTING_INDEX_DIRECTORY_PATH variable "/media/data/nepaccess/DocumentText" becomes ".../media/data/nepaccess/"".  However, it is up to your preference.  Regardless verify that the all folders have been created, since the codebase does not create them at this time.
 
 
 
@@ -196,14 +197,12 @@ this should produce a .war file for serving, under build/libs/
 
 ?: Admin
 - For someone to have access to every admin tool built into the system (facilitated through the web interface pp), their role in the database has to be ADMIN - I think this can only be done with a sql query e.g. UPDATE `application_user` SET `role` = 'ADMIN' WHERE `application_user`.id = ###;. Admins can change user roles to anything except ADMIN, so while there's built-in functionality for adding curators, there's no official system functionality for making new full admins.
-## Frontend Architecture
-   * The installation instructions for the Backend can be found in the README.md file in the backend repository located at [https://github.com/NEPAccessProject/nepaBackend]
 ## Known bugs
-    *Issue with pagination with filters.  Currently paging has some odd behavior when multiple filters are used while paging.
-    *, Additional testing and Cypress tests are needed for working with multiple filters and edge cases like the user adding or removing filters while viewing a filtered and paginated result set.
-    *, Sometimes the map is missing the polygons for a result set, not sure why it's probably a timing or side effect issue.
+    * Issue with pagination with filters.  Currently paging has some odd behavior when multiple filters are used while paging.
+    * Additional testing and Cypress tests are needed for working with multiple filters and edge cases like the user adding or removing filters while viewing a filtered and paginated result set.
+    * Sometimes the map is missing the polygons for a result set, not sure why it's probably a timing or side effect issue.
 ## Pending Features
-    *, The number one feature we wanted to add is the ability to preview PDFs associated with a process or a single document. The ability to preview should be limited to logged in users since the same is required for downloading the files.  Currently, the frontend is wired for displaying PDFs associated with a process and allowing them to also preview other documents tied to the process. 
+    * The number one feature we wanted to add is the ability to preview PDFs associated with a process or a single document. The ability to preview should be limited to logged in users since the same is required for downloading the files.  Currently, the frontend is wired for displaying PDFs associated with a process and allowing them to also preview other documents tied to the process. 
     
     The frontend code for the feature is complete however one major change is still required on the Backend platform. Currently we have endpoints that expose files but for downloads only by registered users.  However for the preview we will need some sort of proxy that takes the process id and auth token and returns a link that can be showed in preview.
     Take a look at https://stackoverflow.com/questions/35480463/spring-display-pdf-file-in-browser-instead-of-downloading 
@@ -214,7 +213,7 @@ this should produce a .war file for serving, under build/libs/
 ## Importing Documents
 Additional NEPA documents can be imported via the admin section.  Login as an admin and in the admin menu go to "Import New Documents".  The import has two steps, uploading files and extracting their content and uploading associated metadata.
 
-```IMPORTANT```
+***IMPORTANT***
 Always create a backup of the production database before starting an import so it's possible to roll back a bad import.  Also, verify that upload works in a local / dev enviroment before uploading to the production database.
 
 ### Importing MetaData
@@ -226,19 +225,16 @@ Always create a backup of the production database before starting an import so i
 
 2, Metadata is not appearing in search results.
 
-## Backend Architecture
-    * The installation instructions for the Backend can be found in the README.md file in the backend repository located at [https://github.com/NEPAccessProject/NepAccessFront-v2]
-## Frontend Architecture
-    **The installation instructions for the Backend can be found in the README.md file in the backend repository located at [https://github.com/NEPAccessProject/nepaBackend]
+
 ## Known bugs
 * Issue with pagination with filters. Currently, pagination causes the filter(s) to be lost, the useEffect calls will need to be debugged to see why it's not firing correctly.
-* Responsive design
+* Responsive design needs a full cleanup pass on how things grow and collapse on different view sizes.
 
 ## Pending Features
     * The number one feature we wanted to add is the ability to preview PDFs associated with a process or a single document. The ability to preview should be limited to logged-in users since the same is required for downloading the files.  Currently, the frontend is wired for displaying PDFs associated with a process and allowing them to also preview other documents tied to the process.
 * Responsive breakpoints need to be worked over since a lot has changed after the creation of the layout structure.
     
-    The frontend code for the feature is complete however one major change is still required on the Backend platform. Currently, we have endpoints that expose files but for downloads only by registered users.  However, for the preview, we will need some sort of proxy that takes the process ID and auth token and returns a link that can be shown via a temporary link, that cannot be reused.
+The frontend code for the feature is complete however one major change is still required on the Backend platform. Currently, we have endpoints that expose files but for downloads only by registered users.  However, for the preview, we will need some sort of proxy that takes the process ID and auth token and returns a link that can be shown via a temporary link, that cannot be reused.
     Take a look at https://stackoverflow.com/questions/35480463/spring-display-pdf-file-in-browser-instead-of-downloading
 
 
