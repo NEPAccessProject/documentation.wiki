@@ -20,6 +20,11 @@ The database is a MySQL database called nepaccess, it stores metadata and the te
 ## Backend Architecture
 
 2: Backend Spring Boot API
+## Technologies Used
+* JAVA Spring MVC V2.X
+* Lucene
+* Hibernate
+
 Can get the source or git pull from https://github.com/NEPAccessProject/nepaBackend but if you don't already have the source things could get tricky;
 - application-prod.properties and SecurityConstants.java are not committed, due to storing credentials/sensitive data. 
 - If the database address/port/credentials change or the email service changes, may need to alter in application.properties spring.datasource URL, username, password, or the spring.mail properties. To move the Lucene index files, hibernate.search.backend.directory.root= and the like must point at the correct directory.
