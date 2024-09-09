@@ -1,18 +1,18 @@
-# NEPAccess Project Web Application 2.0
-## Technologies Used
+# Technologies Used
 * React Typescript App based on VUE
 * Material UI Library (MUI)
 * Cypress for E2E Testing
-## Overview
+
+# Overview
 After a careful review, it became clear that the existing frontend architecture the system was built "organically" hence some major issues were baked into the system.  The flow of data relied on the backend to return all records on the first request, then filtering and paginating on the data initially retrieved. This might of worked for smaller record set but it is not tenable with a growing set of records and exposed metadata and that to be refactored.
 
 Hence it was decided to rewrite the existing platform in a way that can be enhanced in the future with additional features.  The goal of project was to replace the existing frontend with feature parity and then enhancing it with a Dashboard and other features we wanted to offer.  Unfortunately the project was put on hold due to a lack of funds and at the time of writing the V2 frontend was just entering a beta phase.  The beta environment can be found at [https://beta.nepaccess.org].
 
-## Database
+# Database
     
 The database is a MySQL database called nepaccess, it stores metadata and the text from NEPA documents in plain text.  At this time the database most be hosted on the same server as it Spring Backend in order to allow Spring to call the DB internally using 127.0.0.1.
 
-## Backend Architecture
+# Backend Architecture
 
 2: Backend Spring Boot API
 ## Technologies Used
